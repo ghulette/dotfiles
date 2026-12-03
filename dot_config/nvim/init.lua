@@ -49,12 +49,6 @@ map("n", "<Leader>q", "<Cmd>confirm q<CR>", { desc = "Quit window" })
 map("n", "<Leader>Q", "<Cmd>confirm qall<CR>", { desc = "Quit nvim" })
 map("n", "<Leader>n", "<Cmd>enew<CR>", { desc = "New file" })
 map("n", "<Leader>c", "<Cmd>confirm bdelete<CR>", { desc = "Close buffer" })
-map("n", "|", "<Cmd>vsplit<CR>", { desc = "Vertical split" })
-map("n", "\\", "<Cmd>split<CR>", { desc = "Horizontal split" })
-map("n", "<C-h>", "<C-w>h", { desc = "Move to left split" })
-map("n", "<C-j>", "<C-w>j", { desc = "Move to below split" })
-map("n", "<C-k>", "<C-w>k", { desc = "Move to above split" })
-map("n", "<C-l>", "<C-w>l", { desc = "Move to right split" })
 map("n", "<Leader>/", "gcc", { remap = true, desc = "Toggle comment" })
 map("x", "<Leader>/", "gc", { remap = true, desc = "Toggle comment" })
 -- ]b / [b (next/previous buffer) are built into nvim 0.11+
@@ -88,6 +82,7 @@ require("lazy").setup({
       { "<Leader>fo", "<Cmd>Telescope oldfiles<CR>", desc = "Find old files" },
       { "<Leader>fh", "<Cmd>Telescope help_tags<CR>", desc = "Find help" },
       { "<Leader>fk", "<Cmd>Telescope keymaps<CR>", desc = "Find keymaps" },
+      { "<Leader>fc", "<Cmd>Telescope commands<CR>", desc = "Find commands" },
       { "<Leader>fr", "<Cmd>Telescope resume<CR>", desc = "Resume last search" },
     },
     opts = {},
