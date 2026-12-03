@@ -1,5 +1,6 @@
 -- Minimal nvim config: VS Code Dark+ theme, Telescope, treesitter
--- highlighting, which-key hints, and lean.nvim. No other LSP, no completion.
+-- highlighting, nvim-tree sidebar, which-key hints, and lean.nvim. No other
+-- LSP, no completion.
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
@@ -133,6 +134,31 @@ require("lazy").setup({
         mappings = true, -- suggested <LocalLeader> mappings (e.g. ,i toggles the infoview)
       }
     end,
+  },
+  {
+    -- File tree sidebar (icons need a Nerd Font)
+    "nvim-tree/nvim-tree.lua",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    cmd = { "NvimTreeToggle", "NvimTreeFindFileToggle", "NvimTreeFocus" },
+    keys = {
+      { "<Leader>e", "<Cmd>NvimTreeToggle<CR>", desc = "Toggle file tree" },
+      { "<Leader>E", "<Cmd>NvimTreeFindFileToggle<CR>", desc = "Reveal file in tree" },
+      {
+        -- AstroNvim-style: jump into the tree, or back to the previous window if already there
+        "<Leader>o",
+        function()
+          if vim.bo.filetype == "NvimTree" then
+            vim.cmd.wincmd "p"
+          else
+            vim.cmd.NvimTreeFocus()
+          end
+        end,
+        desc = "Toggle file tree focus",
+      },
+    },
+    opts = {
+      filters = { custom = { "^\\.git$" } }, -- hide .git/ but keep other dotfiles (like VS Code)
+    },
   },
   {
     "folke/which-key.nvim",
