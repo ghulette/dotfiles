@@ -54,6 +54,14 @@ map("n", "<Leader>/", "gcc", { remap = true, desc = "Toggle comment" })
 map("x", "<Leader>/", "gc", { remap = true, desc = "Toggle comment" })
 -- ]b / [b (next/previous buffer) are built into nvim 0.11+
 
+-- gd goes to the LSP definition in buffers with a server (e.g. Lean); the
+-- other LSP keys (K, grr, grn, gra, gri, gO) are nvim 0.11+ defaults.
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    map("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, desc = "Go to definition" })
+  end,
+})
+
 -- Plugins, via lazy.nvim
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 if not vim.uv.fs_stat(lazypath) then
