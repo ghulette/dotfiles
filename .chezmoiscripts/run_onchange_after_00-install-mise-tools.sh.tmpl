@@ -7,7 +7,7 @@
 # re-triggers it whenever the shared tool list changes, and the mise path once
 # mise is installed on a machine that skipped it.
 #
-# config.toml sha256: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# config.toml sha256: {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
 # mise: {{ lookPath "mise" }}
 
 set -eu

@@ -3,5 +3,11 @@
 # leaves alone. chezmoi runs `mise install` whenever this file changes; update
 # to newer releases with `mise upgrade`.
 [tools]
+{{- if eq .chezmoi.os "linux" }}
+# Static musl builds: the glibc ones need a newer glibc than some distros ship.
+"github:sharkdp/fd" = { version = "latest", matching = "musl" }
+"github:sharkdp/bat" = { version = "latest", matching = "musl" }
+{{- else }}
 fd = "latest"
 bat = "latest"
+{{- end }}
