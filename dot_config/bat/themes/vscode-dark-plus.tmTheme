@@ -243,6 +243,112 @@
                 <string>#F44747</string>
             </dict>
         </dict>
+        <!-- Markdown rules, not in the upstream theme: added for bat, after VS Code Dark+ -->
+        <dict>
+            <key>name</key>
+            <string>Markdown heading</string>
+            <key>scope</key>
+            <string>markup.heading, punctuation.definition.heading.markdown</string>
+            <key>settings</key>
+            <dict>
+                <key>foreground</key>
+                <string>#569CD6</string>
+                <key>fontStyle</key>
+                <string>bold</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>name</key>
+            <string>Markdown bold</string>
+            <key>scope</key>
+            <string>markup.bold</string>
+            <key>settings</key>
+            <dict>
+                <key>foreground</key>
+                <string>#569CD6</string>
+                <key>fontStyle</key>
+                <string>bold</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>name</key>
+            <string>Markdown italic</string>
+            <key>scope</key>
+            <string>markup.italic</string>
+            <key>settings</key>
+            <dict>
+                <key>fontStyle</key>
+                <string>italic</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>name</key>
+            <string>Markdown code</string>
+            <key>scope</key>
+            <string>markup.raw, markup.inline.raw</string>
+            <key>settings</key>
+            <dict>
+                <key>foreground</key>
+                <string>#CE9178</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>name</key>
+            <string>Markdown quote</string>
+            <key>scope</key>
+            <string>markup.quote, punctuation.definition.blockquote.markdown</string>
+            <key>settings</key>
+            <dict>
+                <key>foreground</key>
+                <string>#6A9955</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>name</key>
+            <string>Markdown list marker</string>
+            <key>scope</key>
+            <string>punctuation.definition.list_item.markdown, beginning.punctuation.definition.list.markdown</string>
+            <key>settings</key>
+            <dict>
+                <key>foreground</key>
+                <string>#6796E6</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>name</key>
+            <string>Markdown link text</string>
+            <key>scope</key>
+            <string>meta.link.inline.description.markdown, meta.link.reference.description.markdown, string.other.link.title.markdown, string.other.link.description.markdown</string>
+            <key>settings</key>
+            <dict>
+                <key>foreground</key>
+                <string>#4EC9B0</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>name</key>
+            <string>Markdown link URL</string>
+            <key>scope</key>
+            <string>markup.underline.link</string>
+            <key>settings</key>
+            <dict>
+                <key>foreground</key>
+                <string>#CE9178</string>
+                <key>fontStyle</key>
+                <string>underline</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>name</key>
+            <string>Markdown separator</string>
+            <key>scope</key>
+            <string>meta.separator.thematic-break.markdown, punctuation.definition.thematic-break.markdown</string>
+            <key>settings</key>
+            <dict>
+                <key>foreground</key>
+                <string>#6A9955</string>
+            </dict>
+        </dict>
     </array>
     <key>uuid</key>
     <string>231D4441-F280-4D49-A647-E1FD7E84D1D8</string>
