@@ -8,5 +8,8 @@
 #   ya pkg add 956MB/vscode-dark-plus
 # Update to the latest version with `ya pkg upgrade`.
 
+# Use it for both: yazi picks dark or light by asking the terminal for its
+# background color, and that answer can be wrong under tmux.
 [flavor]
 dark = "vscode-dark-plus"
+light = "vscode-dark-plus"
