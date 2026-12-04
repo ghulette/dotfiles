@@ -4,11 +4,16 @@
 edit = [
 	{ run = "nvim %s", desc = "nvim", for = "unix", block = true },
 ]
+# Offered for markdown via O (see the rule below); Enter still opens nvim.
+subl = [
+	{ run = "subl %s", desc = "Sublime Text", for = "unix", orphan = true },
+]
 
 # yazi's defaults only edit text/*, JSON, JavaScript, and empty files, and send
 # everything else to the system opener. Edit these code/config types too.
 [open]
 prepend_rules = [
+	{ url = "*.{md,markdown}", use = [ "edit", "subl", "reveal" ] },
 	{ mime = "application/{toml,yaml,x-yaml,xml,x-shellscript,x-sh,sql,x-ndjson}", use = [ "edit", "reveal" ] },
 	{ url = "*.{toml,yaml,yml,lua,sh,zsh,bash,lean,smithy,tla,just,conf,ini,cfg,env,lock,log,jsonl}", use = [ "edit", "reveal" ] },
 ]

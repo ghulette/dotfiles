@@ -39,6 +39,15 @@ opt.fillchars = { eob = " " }
 opt.shortmess:append { s = true, I = true }
 opt.writebackup = false
 
+-- Hard-wrap markdown at 80 columns as you type (markdown's ftplugin already
+-- includes "t" in formatoptions; it only needs a textwidth). gq uses it too.
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.textwidth = 80
+  end,
+})
+
 -- Keymaps (the AstroNvim ones I use)
 local map = vim.keymap.set
 -- Move by screen line on wrapped lines, unless given a count
