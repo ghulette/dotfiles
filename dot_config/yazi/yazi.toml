@@ -5,8 +5,9 @@ edit = [
 	{ run = "nvim %s", desc = "nvim", for = "unix", block = true },
 ]
 # Offered for markdown via O (see the rule below); Enter still opens nvim.
+# macOS only: the cloud desktops have no Sublime, and are used over ssh.
 subl = [
-	{ run = "subl %s", desc = "Sublime Text", for = "unix", orphan = true },
+	{ run = "subl %s", desc = "Sublime Text", for = "macos", orphan = true },
 ]
 
 # yazi's defaults only edit text/*, JSON, JavaScript, and empty files, and send
