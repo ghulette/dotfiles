@@ -1,0 +1,21 @@
+#!/bin/sh
+# Install the yazi flavors and plugins pinned in ~/.config/yazi/package.toml.
+#
+# They aren't stored in the dotfiles (see the note in theme.toml), so without
+# this a new machine gets a theme.toml that names a flavor it doesn't have.
+# `ya pkg install` fetches each package at its pinned revision and is a no-op
+# for ones already installed. The hash below re-triggers this script whenever
+# package.toml changes.
+#
+# package.toml sha256: {{ include "dot_config/yazi/package.toml" | sha256sum }}
+
+set -eu
+
+if ! command -v ya >/dev/null 2>&1; then
+    echo "ya not found — skipping yazi package install" >&2
+    exit 0
+fi
+
+ya pkg install
+
+echo "installed yazi packages from ~/.config/yazi/package.toml"
