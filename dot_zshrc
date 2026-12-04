@@ -70,3 +70,20 @@ export AWS_EC2_METADATA_DISABLED=true
     print -nP "%F{yellow}notes-sync:%f "; print -r -- "no successful sync since $(<$ok) (is cron running?)"
   fi
 }
+
+# fzf: Ctrl-R searches history, Ctrl-T inserts file paths, Alt-C cds, and
+# `**<Tab>` completes fuzzily. Lists come from fd (fast, skips .git and
+# ignored files) and Ctrl-T previews files with bat, when those are installed.
+if command -v fzf &> /dev/null; then
+  if command -v fd &> /dev/null; then
+    export FZF_DEFAULT_COMMAND='fd --hidden --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+    _fzf_compgen_path() { fd --hidden --exclude .git . "$1" }
+    _fzf_compgen_dir() { fd --type d --hidden --exclude .git . "$1" }
+  fi
+  if command -v bat &> /dev/null; then
+    export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then ls -A {}; else bat --color=always --style=numbers --line-range=:200 {}; fi'"
+  fi
+  source <(fzf --zsh)
+fi
