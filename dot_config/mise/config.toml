@@ -1,0 +1,7 @@
+# Tools for every machine that has mise. Per-machine extras (work language
+# versions and the like) go in ~/.config/mise/conf.d/*.toml, which chezmoi
+# leaves alone. chezmoi runs `mise install` whenever this file changes; update
+# to newer releases with `mise upgrade`.
+[tools]
+fd = "latest"
+bat = "latest"

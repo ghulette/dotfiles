@@ -1,0 +1,20 @@
+#!/bin/sh
+# Install the tools listed in ~/.config/mise/config.toml (and any per-machine
+# ~/.config/mise/conf.d/*.toml). Skipped on machines without mise.
+#
+# The 00- prefix runs this before the other after-scripts, so ones that use
+# these tools (e.g. the bat cache build) find them on a fresh machine. The hash
+# re-triggers it whenever the shared tool list changes, and the mise path once
+# mise is installed on a machine that skipped it.
+#
+# config.toml sha256: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# mise: {{ lookPath "mise" }}
+
+set -eu
+
+if ! command -v mise >/dev/null 2>&1; then
+    echo "mise not found — skipping mise tool install" >&2
+    exit 0
+fi
+
+mise install
