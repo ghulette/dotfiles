@@ -1,0 +1,4 @@
+# VS Code Dark+, to match Ghostty and nvim. The theme lives in themes/
+# (from https://github.com/956MB/vscode-dark-plus.yazi, MIT); chezmoi runs
+# `bat cache --build` to register it whenever it changes.
+--theme="vscode-dark-plus"

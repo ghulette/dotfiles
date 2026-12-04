@@ -1,0 +1,19 @@
+#!/bin/sh
+# Rebuild bat's theme cache so it picks up ~/.config/bat/themes.
+#
+# bat only reads custom themes from its cache, so a new or changed .tmTheme
+# does nothing until `bat cache --build` runs. The hash below re-triggers this
+# script whenever the theme changes, and the bat path re-triggers it once bat
+# is installed on a machine that skipped it.
+#
+# theme sha256: {{ include "dot_config/bat/themes/vscode-dark-plus.tmTheme" | sha256sum }}
+# bat: {{ lookPath "bat" }}
+
+set -eu
+
+if ! command -v bat >/dev/null 2>&1; then
+    echo "bat not found — skipping bat theme cache build" >&2
+    exit 0
+fi
+
+bat cache --build
