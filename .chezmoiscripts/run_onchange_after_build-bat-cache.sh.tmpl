@@ -13,8 +13,9 @@
 
 set -eu
 
-# A bat that mise installed earlier in this apply isn't on PATH yet.
-bat=$(command -v bat 2>/dev/null || mise which bat 2>/dev/null) || {
+# Prefer the bat mise manages: one it installed earlier in this apply isn't on
+# PATH yet, and PATH may still point at a build it just replaced.
+bat=$(mise which bat 2>/dev/null || command -v bat 2>/dev/null) || {
     echo "bat not found — skipping bat theme cache build" >&2
     exit 0
 }
