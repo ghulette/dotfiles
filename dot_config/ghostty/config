@@ -4,6 +4,7 @@
 
 theme = Dark+
 
+# OpenMono: https://openmono.com
 font-family = OpenMono Nerd
 # Fallback when OpenMono Nerd isn't installed (or lacks a glyph)
 font-family = JetBrainsMono Nerd Font Mono
