@@ -1,7 +1,7 @@
 setopt PROMPT_SUBST
-# Leading yellow ✦ when this shell has jobs (e.g. nvim after Ctrl-Z; `fg` to
+# Leading yellow * when this shell has jobs (e.g. nvim after Ctrl-Z; `fg` to
 # resume), with the count when there's more than one.
-PS1='%(1j|%F{yellow}✦%(2j.%j.)%f |)%B%F{cyan}%3~/%B%(?.%F{green}❯%f.%F{red}✗%f)%b '
+PS1='%(1j|%F{yellow}*%(2j.%j.)%f |)%B%F{cyan}%3~/%B%(?.%F{green}❯%f.%F{red}✗%f)%b '
 
 # Configure history
 HISTFILE=~/.zhistory
