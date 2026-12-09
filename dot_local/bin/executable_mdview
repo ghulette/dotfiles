@@ -1,0 +1,26 @@
+#!/bin/sh
+# Render a markdown file to a standalone HTML page with pandoc and open it in
+# the default browser (print to PDF from there with Cmd-P). macOS only: see
+# .chezmoiignore. In nvim, ,p in a markdown buffer runs this on the file.
+#
+# usage: mdview FILE.md
+set -eu
+PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+[ $# -eq 1 ] || { echo "usage: mdview FILE.md" >&2; exit 2; }
+src=$1
+[ -f "$src" ] || { echo "mdview: no such file: $src" >&2; exit 1; }
+command -v pandoc >/dev/null || { echo "mdview: pandoc not found (brew install pandoc)" >&2; exit 1; }
+
+# One output per source name, so re-running refreshes the same page.
+out="${TMPDIR:-/tmp}/mdview"
+mkdir -p "$out"
+name=$(basename "$src")
+html="$out/${name%.*}.html"
+
+# --resource-path: find images relative to the markdown file, not the cwd.
+pandoc "$src" --from=gfm --standalone --embed-resources \
+    --resource-path="$(dirname "$src")" \
+    --metadata title="${name%.*}" \
+    --output="$html"
+open "$html"

@@ -5,3 +5,6 @@ README.md
 {{- if not (dig "notesSync" true .) }}
 .local/bin/notes-sync
 {{- end }}
+{{- if ne .chezmoi.os "darwin" }}
+.local/bin/mdview
+{{- end }}

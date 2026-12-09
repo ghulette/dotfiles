@@ -43,8 +43,21 @@ opt.writebackup = false
 -- includes "t" in formatoptions; it only needs a textwidth). gq uses it too.
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "markdown",
-  callback = function()
+  callback = function(args)
     vim.opt_local.textwidth = 80
+    -- ,p: save and preview in the browser via ~/.local/bin/mdview (macOS only)
+    if vim.fn.executable "mdview" == 1 then
+      vim.keymap.set("n", "<LocalLeader>p", function()
+        vim.cmd "silent update"
+        vim.system({ "mdview", vim.api.nvim_buf_get_name(args.buf) }, { text = true }, function(r)
+          if r.code ~= 0 then
+            vim.schedule(function()
+              vim.notify(vim.trim(r.stderr), vim.log.levels.ERROR)
+            end)
+          end
+        end)
+      end, { buffer = args.buf, desc = "Preview in browser" })
+    end
   end,
 })
 
