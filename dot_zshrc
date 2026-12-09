@@ -88,4 +88,15 @@ if command -v fzf &> /dev/null; then
     export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then ls -A {}; else bat --color=always --style=numbers --line-range=:200 {}; fi'"
   fi
   source <(fzf --zsh)
+  # Alt-T: Ctrl-T but including gitignored files (like Space f F in nvim).
+  # Not Ctrl-Shift-T: terminals and tmux usually send that as plain Ctrl-T.
+  if command -v fd &> /dev/null; then
+    fzf-file-widget-all() {
+      local FZF_CTRL_T_COMMAND='fd --hidden --no-ignore --exclude .git'
+      local FZF_CTRL_T_OPTS="$FZF_CTRL_T_OPTS --prompt 'all> '"
+      zle fzf-file-widget
+    }
+    zle -N fzf-file-widget-all
+    bindkey '\et' fzf-file-widget-all
+  fi
 fi
