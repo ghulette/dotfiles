@@ -18,9 +18,16 @@ mkdir -p "$out"
 name=$(basename "$src")
 html="$out/${name%.*}.html"
 
+# Styling: ~/.config/mdview/style.css (inlined, so the page stands alone).
+# --toc: contents sidebar, left out when the file has no headings.
 # --resource-path: find images relative to the markdown file, not the cwd.
+# pagetitle names the browser tab without adding a title heading.
+css="$HOME/.config/mdview/style.css"
+[ -f "$css" ] || css=
 pandoc "$src" --from=gfm --standalone --embed-resources \
+    --toc --toc-depth=3 \
+    ${css:+"--css=$css"} \
     --resource-path="$(dirname "$src")" \
-    --metadata title="${name%.*}" \
+    --metadata pagetitle="$name" \
     --output="$html"
 open "$html"

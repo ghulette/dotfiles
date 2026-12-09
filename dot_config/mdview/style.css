@@ -1,0 +1,139 @@
+/* Stylesheet for ~/.local/bin/mdview (pandoc HTML preview).
+   Light or dark follows the macOS appearance; dark uses VS Code Dark+ colors.
+   The table of contents is a sidebar on wide windows, a box on top otherwise. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --border: #d1d9e0;
+  --link: #0969da;
+  --code-bg: #f6f8fa;
+  --toc-bg: #f6f8fa;
+  --toc-width: 17rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e1e1e;
+    --fg: #d4d4d4;
+    --muted: #9d9d9d;
+    --border: #3c3c3c;
+    --link: #4fc1ff;
+    --code-bg: #252526;
+    --toc-bg: #181818;
+  }
+}
+
+html { background: var(--bg); }
+
+body {
+  margin: 0 auto;
+  padding: 2.5rem 2rem 6rem;
+  max-width: 46rem;
+  color: var(--fg);
+  background: var(--bg);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 2em 0 0.6em; scroll-margin-top: 1rem; }
+h1 { font-size: 2em; margin-top: 0; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+h1, h2 { padding-bottom: 0.3em; border-bottom: 1px solid var(--border); }
+
+p, ul, ol, dl, table, pre, blockquote { margin: 0 0 1em; }
+li + li { margin-top: 0.25em; }
+ul.task-list { list-style: none; padding-left: 0.2em; }
+ul.task-list input[type="checkbox"] { margin: 0 0.5em 0 0; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+blockquote {
+  margin-left: 0;
+  padding: 0 1em;
+  color: var(--muted);
+  border-left: 0.25em solid var(--border);
+}
+
+hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+
+img { max-width: 100%; }
+
+code, pre {
+  font-family: "OpenMono Nerd", "JetBrainsMono Nerd Font Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.875em;
+}
+code { background: var(--code-bg); padding: 0.15em 0.35em; border-radius: 4px; }
+pre, div.sourceCode {
+  background: var(--code-bg);
+  border-radius: 6px;
+}
+pre { padding: 0.9em 1em; overflow-x: auto; line-height: 1.45; }
+pre code, div.sourceCode pre { background: none; padding: 0; font-size: 1em; }
+div.sourceCode { margin: 0 0 1em; padding: 0.9em 1em; overflow-x: auto; }
+div.sourceCode pre { margin: 0; }
+
+table { border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--border); padding: 0.4em 0.8em; }
+th { font-weight: 600; }
+tbody tr:nth-child(even) { background: var(--code-bg); }
+
+/* Table of contents */
+#TOC {
+  background: var(--toc-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.8em 1em;
+  margin-bottom: 2em;
+  font-size: 0.9em;
+}
+#TOC ul { list-style: none; margin: 0; padding-left: 1em; }
+#TOC > ul { padding-left: 0; }
+#TOC li { margin: 0.2em 0; }
+#TOC a { color: var(--muted); }
+#TOC a:hover { color: var(--link); }
+
+@media (min-width: 72rem) {
+  /* Room for the fixed sidebar; the centered box can't reach under it */
+  body:has(#TOC) { padding-left: calc(var(--toc-width) + 3rem); }
+  #TOC {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--toc-width);
+    margin: 0;
+    border: 0;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    padding: 2.5rem 1.2rem;
+    overflow-y: auto;
+  }
+}
+
+/* Syntax highlighting in dark mode: Dark+ token colors over pandoc's
+   default (light) theme */
+@media (prefers-color-scheme: dark) {
+  code span { color: inherit; background: none; font-weight: normal; font-style: normal; }
+  code span.kw, code span.cf, code span.im { color: #c586c0; }  /* keyword, control flow, import */
+  code span.dt, code span.bu, code span.cn { color: #4ec9b0; }  /* type, builtin, constant */
+  code span.st, code span.ch, code span.vs, code span.ss, code span.sc { color: #ce9178; }
+  code span.dv, code span.bn, code span.fl { color: #b5cea8; }  /* numbers */
+  code span.co, code span.do, code span.cv, code span.an, code span.in { color: #6a9955; }
+  code span.fu { color: #dcdcaa; }
+  code span.va, code span.at { color: #9cdcfe; }
+  code span.op, code span.ot { color: #d4d4d4; }
+  code span.pp, code span.ex { color: #569cd6; }
+  code span.al, code span.er, code span.wa { color: #f44747; }
+}
+
+@media print {
+  #TOC { position: static; border: 1px solid #ccc; }
+  body, body:has(#TOC) { padding: 0; margin: 0 auto; max-width: none; }
+  pre, div.sourceCode, tr { break-inside: avoid; }
+}
