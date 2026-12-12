@@ -172,6 +172,25 @@ require("lazy").setup({
       vim.g.lean_config = {
         mappings = true, -- suggested <LocalLeader> mappings (e.g. ,i toggles the infoview)
       }
+      -- Start ProofWidgets HTML displays folded: Veil's are custom web
+      -- components that nvim can only dump as raw data, and they push the
+      -- text messages off screen. <CR> on "▶ HTML Display" opens one. These
+      -- shadow lean.nvim's own modules of the same name (same code, plus
+      -- open = false), so recheck them if lean.nvim changes these widgets.
+      for _, name in ipairs { "HtmlDisplay", "HtmlDisplayPanel" } do
+        package.preload["lean.widgets.ProofWidgets." .. name] = function()
+          local Element = require("lean.tui").Element
+          local Html = require "proofwidgets.html"
+          return function(ctx, props)
+            return Element:foldable {
+              title = Element.title "HTML Display",
+              body = { Html(props.html, ctx) },
+              gap = 1,
+              open = false,
+            }
+          end
+        end
+      end
     end,
   },
   {
