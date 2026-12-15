@@ -123,6 +123,8 @@ require("lazy").setup({
       { "<Leader>fk", "<Cmd>Telescope keymaps<CR>", desc = "Find keymaps" },
       { "<Leader>fc", "<Cmd>Telescope commands<CR>", desc = "Find commands" },
       { "<Leader>fr", "<Cmd>Telescope resume<CR>", desc = "Resume last search" },
+      { "<Leader>fd", "<Cmd>Telescope diagnostics bufnr=0<CR>", desc = "Find diagnostics (this file)" },
+      { "<Leader>fD", "<Cmd>Telescope diagnostics<CR>", desc = "Find diagnostics (all open files)" },
     },
     opts = {},
   },
