@@ -11,6 +11,6 @@
 	"dark_theme": "Default Dark.sublime-theme",
 	"light_theme": "Adaptive.sublime-theme",
 	"font_face": "OpenMono Nerd",
-	"font_size": 15,
+	"font_size": 13,
 	"ensure_newline_at_eof_on_save": true,
 }
