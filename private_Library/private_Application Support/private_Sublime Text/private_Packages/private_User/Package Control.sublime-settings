@@ -1,0 +1,13 @@
+{
+	"installed_packages":
+	[
+		"MarkdownEditing",
+		"MarkdownPreview",
+		"Package Control",
+		"Word Count",
+		"WordingStatus",
+	],
+	"in_process_packages":
+	[
+	],
+}
