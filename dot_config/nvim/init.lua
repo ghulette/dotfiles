@@ -45,6 +45,9 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = "markdown",
   callback = function(args)
     vim.opt_local.textwidth = 80
+    -- Hide markup off the cursor line: [text](url) shows as just the link
+    -- text (Cmd-click opens it), **bold** as bold. The cursor line shows all.
+    vim.opt_local.conceallevel = 2
     -- ,p: save and preview in the browser via ~/.local/bin/mdview (macOS only)
     if vim.fn.executable "mdview" == 1 then
       vim.keymap.set("n", "<LocalLeader>p", function()
