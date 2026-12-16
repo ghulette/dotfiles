@@ -48,6 +48,10 @@ vim.api.nvim_create_autocmd("FileType", {
     -- Hide markup off the cursor line: [text](url) shows as just the link
     -- text (Cmd-click opens it), **bold** as bold. The cursor line shows all.
     vim.opt_local.conceallevel = 2
+    -- ,c: toggle between hidden (2) and all markup shown (0)
+    vim.keymap.set("n", "<LocalLeader>c", function()
+      vim.wo.conceallevel = vim.wo.conceallevel == 0 and 2 or 0
+    end, { buffer = args.buf, desc = "Toggle hidden markup" })
     -- ,p: save and preview in the browser via ~/.local/bin/mdview (macOS only)
     if vim.fn.executable "mdview" == 1 then
       vim.keymap.set("n", "<LocalLeader>p", function()
