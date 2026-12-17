@@ -1,5 +1,5 @@
 -- Minimal nvim config: VS Code Dark+ theme, Telescope, treesitter
--- highlighting, nvim-tree sidebar, which-key hints, and lean.nvim. No other
+-- highlighting, nvim-tree sidebar, which-key hints, surround, and lean.nvim. No other
 -- LSP, no completion.
 
 vim.g.mapleader = " "
@@ -225,6 +225,12 @@ require("lazy").setup({
     opts = {
       filters = { custom = { "^\\.git$" } }, -- hide .git/ but keep other dotfiles (like VS Code)
     },
+  },
+  {
+    -- Surround: ysiw) wraps a word in (), ds( deletes, cs([ changes, S) in visual
+    "kylechui/nvim-surround",
+    event = "VeryLazy",
+    opts = {},
   },
   {
     "folke/which-key.nvim",
