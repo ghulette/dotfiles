@@ -1,22 +1,54 @@
 #!/bin/sh
 # Render a markdown file to a standalone HTML page with pandoc and open it in
 # the default browser (print to PDF from there with Cmd-P). macOS only: see
-# .chezmoiignore. In nvim, ,p in a markdown buffer runs this on the file.
+# .chezmoiignore. In nvim, ,p in a markdown buffer runs this on the file, and
+# later saves re-render it with -n.
 #
-# usage: mdview FILE.md
+# The page reloads itself when it's re-rendered: it checks a small stamp file
+# next to it every second, and reloads when the stamp changes. So an open tab
+# stays current without opening a new one. Plain files only, no server.
+#
+# usage: mdview [-n] FILE.md
+#   -n  re-render only; don't open a browser tab
 set -eu
 PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-[ $# -eq 1 ] || { echo "usage: mdview FILE.md" >&2; exit 2; }
+open=1
+if [ "${1:-}" = -n ]; then open=; shift; fi
+[ $# -eq 1 ] || { echo "usage: mdview [-n] FILE.md" >&2; exit 2; }
 src=$1
 [ -f "$src" ] || { echo "mdview: no such file: $src" >&2; exit 1; }
 command -v pandoc >/dev/null || { echo "mdview: pandoc not found (brew install pandoc)" >&2; exit 1; }
 
-# One output per source name, so re-running refreshes the same page.
+# One output per source name, so re-rendering updates the same page.
 out="${TMPDIR:-/tmp}/mdview"
 mkdir -p "$out"
 name=$(basename "$src")
-html="$out/${name%.*}.html"
+base="${name%.*}"
+html="$out/$base.html"
+stampfile="$out/$base.stamp.js"
+stamp="$(date +%s)-$$"
+
+# Live reload: poll the stamp file by loading it as a script (file:// pages
+# can't fetch, but can load scripts from their own directory).
+reload="$out/.$base.reload.html"
+cat >"$reload" <<EOF
+<script>
+(function () {
+  var stamp = "$stamp";
+  setInterval(function () {
+    var s = document.createElement("script");
+    s.src = "$base.stamp.js?" + Date.now();
+    s.onload = function () {
+      s.remove();
+      if (window.mdviewStamp && window.mdviewStamp !== stamp) location.reload();
+    };
+    s.onerror = function () { s.remove(); };
+    document.head.appendChild(s);
+  }, 1000);
+})();
+</script>
+EOF
 
 # Styling: ~/.config/mdview/style.css (inlined, so the page stands alone).
 # --toc: contents sidebar, left out when the file has no headings.
@@ -24,10 +56,17 @@ html="$out/${name%.*}.html"
 # pagetitle names the browser tab without adding a title heading.
 css="$HOME/.config/mdview/style.css"
 [ -f "$css" ] || css=
-pandoc "$src" --from=gfm --standalone --embed-resources \
+# Write to a temp file and rename, so a reloading page never sees half a file;
+# then bump the stamp, which is what makes open pages reload.
+pandoc "$src" --from=gfm --to=html5 --standalone --embed-resources \
     --toc --toc-depth=3 \
     ${css:+"--css=$css"} \
+    --include-in-header="$reload" \
     --resource-path="$(dirname "$src")" \
     --metadata pagetitle="$name" \
-    --output="$html"
-open "$html"
+    --output="$html.tmp"
+mv -f "$html.tmp" "$html"
+rm -f "$reload"
+printf 'window.mdviewStamp = "%s";\n' "$stamp" >"$stampfile"
+
+if [ -n "$open" ]; then open "$html"; fi

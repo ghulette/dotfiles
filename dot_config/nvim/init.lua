@@ -46,23 +46,38 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)
     vim.opt_local.textwidth = 80
     -- Hide markup off the cursor line: [text](url) shows as just the link
-    -- text (Cmd-click opens it), **bold** as bold. The cursor line shows all.
+    -- text (gx opens it), **bold** as bold. The cursor line shows all.
     vim.opt_local.conceallevel = 2
     -- ,c: toggle between hidden (2) and all markup shown (0)
     vim.keymap.set("n", "<LocalLeader>c", function()
       vim.wo.conceallevel = vim.wo.conceallevel == 0 and 2 or 0
     end, { buffer = args.buf, desc = "Toggle hidden markup" })
-    -- ,p: save and preview in the browser via ~/.local/bin/mdview (macOS only)
+    -- ,p: save and preview in the browser via ~/.local/bin/mdview (macOS
+    -- only). After that, each save re-renders the page, which reloads itself.
     if vim.fn.executable "mdview" == 1 then
-      vim.keymap.set("n", "<LocalLeader>p", function()
-        vim.cmd "silent update"
-        vim.system({ "mdview", vim.api.nvim_buf_get_name(args.buf) }, { text = true }, function(r)
+      local function mdview(...)
+        local cmd = { "mdview", ... }
+        table.insert(cmd, vim.api.nvim_buf_get_name(args.buf))
+        vim.system(cmd, { text = true }, function(r)
           if r.code ~= 0 then
             vim.schedule(function()
               vim.notify(vim.trim(r.stderr), vim.log.levels.ERROR)
             end)
           end
         end)
+      end
+      vim.keymap.set("n", "<LocalLeader>p", function()
+        vim.cmd "silent update"
+        mdview()
+        if not vim.b[args.buf].mdview_live then
+          vim.b[args.buf].mdview_live = true
+          vim.api.nvim_create_autocmd("BufWritePost", {
+            buffer = args.buf,
+            callback = function()
+              mdview "-n"
+            end,
+          })
+        end
       end, { buffer = args.buf, desc = "Preview in browser" })
     end
   end,
