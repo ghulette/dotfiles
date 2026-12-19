@@ -27,11 +27,17 @@ name=$(basename "$src")
 base="${name%.*}"
 html="$out/$base.html"
 stampfile="$out/$base.stamp.js"
-stamp="$(date +%s)-$$"
+css="$HOME/.config/mdview/style.css"
+[ -f "$css" ] || css=
+# The stamp is a checksum of what the page is made from, not a time: renders
+# that overlap (nvim's save hook plus ,p) then agree on it, so the page and
+# the stamp file can't end up mismatched, which would reload the page forever.
+stamp=$(cat "$src" ${css:+"$css"} | cksum | tr ' ' -)
 
+# Temp files are per process ($$), so overlapping renders don't clobber them.
 # Live reload: poll the stamp file by loading it as a script (file:// pages
 # can't fetch, but can load scripts from their own directory).
-reload="$out/.$base.reload.html"
+reload="$out/.$base.$$.reload.html"
 cat >"$reload" <<EOF
 <script>
 (function () {
@@ -54,19 +60,18 @@ EOF
 # --toc: contents sidebar, left out when the file has no headings.
 # --resource-path: find images relative to the markdown file, not the cwd.
 # pagetitle names the browser tab without adding a title heading.
-css="$HOME/.config/mdview/style.css"
-[ -f "$css" ] || css=
 # Write to a temp file and rename, so a reloading page never sees half a file;
-# then bump the stamp, which is what makes open pages reload.
+# then bump the stamp (also via rename), which is what makes open pages reload.
+trap 'rm -f "$reload" "$html.$$.tmp" "$stampfile.$$.tmp"' EXIT
 pandoc "$src" --from=gfm --to=html5 --standalone --embed-resources \
     --toc --toc-depth=3 \
     ${css:+"--css=$css"} \
     --include-in-header="$reload" \
     --resource-path="$(dirname "$src")" \
     --metadata pagetitle="$name" \
-    --output="$html.tmp"
-mv -f "$html.tmp" "$html"
-rm -f "$reload"
-printf 'window.mdviewStamp = "%s";\n' "$stamp" >"$stampfile"
+    --output="$html.$$.tmp"
+mv -f "$html.$$.tmp" "$html"
+printf 'window.mdviewStamp = "%s";\n' "$stamp" >"$stampfile.$$.tmp"
+mv -f "$stampfile.$$.tmp" "$stampfile"
 
 if [ -n "$open" ]; then open "$html"; fi
