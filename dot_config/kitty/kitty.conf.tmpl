@@ -97,6 +97,10 @@ mouse_hide_wait       -1
 # screen (kitty can't apply settings only in full screen). In points:
 # vertical, then horizontal.
 window_padding_width  4 8
+{{- if ne .chezmoi.os "darwin" }}
+# F11 for full screen, like other Linux apps (as well as ctrl+shift+f11)
+map f11 toggle_fullscreen
+{{- end }}
 
 # Send left Option as Alt (so Alt-based keybindings like tmux's M-q prefix
 # work); right Option is left alone for typing special characters.
