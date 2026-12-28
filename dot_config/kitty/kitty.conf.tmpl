@@ -104,6 +104,12 @@ macos_option_as_alt left
 
 # Theme
 include current-theme.conf
+{{- if ne .chezmoi.os "darwin" }}
+# GNOME on Wayland leaves the title bar to kitty, which draws a tall one (no
+# height setting). Match the terminal background so it stands out less. After
+# the theme, which sets this too.
+wayland_titlebar_color background
+{{- end }}
 
 # Tabs
 tab_bar_style            custom
