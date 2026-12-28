@@ -81,7 +81,12 @@
 # Font (family is in the BEGIN_KITTY_FONTS block at the end, where kitty's
 # font picker writes it). There's no explicit fallback list: kitty finds
 # missing glyphs in other installed fonts, e.g. JetBrains Mono Nerd.
+{{- if eq .chezmoi.os "darwin" }}
 font_size 14.0
+{{- else }}
+# macOS draws points at 72 per inch, Linux at 96: 10.5 here looks like 14 there
+font_size 10.5
+{{- end }}
 
 # Window: 120x40 cells, same size every time; hide the mouse while typing
 initial_window_width  120c
