@@ -28,13 +28,13 @@ setopt autocd beep extendedglob nomatch notify
 bindkey -e
 
 # Completion
-zstyle :compinstall filename '/Users/ghulette/.zshrc'
+zstyle :compinstall filename "$HOME/.zshrc"
 autoload -Uz compinit
 compinit
 setopt globdots
 zstyle ':completion:*' completer _extensions _complete _approximate
 zstyle ':completion:*' use-cache on
-zstyle ':completion:*' cache-path "/Users/ghulette/.zcompcache"
+zstyle ':completion:*' cache-path "$HOME/.zcompcache"
 zstyle ':completion:*' menu select search interactive
 
 # Load local configuration, if available
