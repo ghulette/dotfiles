@@ -88,6 +88,8 @@ local map = vim.keymap.set
 -- Move by screen line on wrapped lines, unless given a count
 map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, desc = "Move cursor down" })
 map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, desc = "Move cursor up" })
+-- Esc in normal mode also clears search highlighting (as Ctrl-L does)
+map("n", "<Esc>", "<Cmd>nohlsearch<CR><Esc>", { desc = "Clear search highlight" })
 map("n", "<Leader>w", "<Cmd>w<CR>", { desc = "Save" })
 map("n", "<Leader>q", "<Cmd>confirm q<CR>", { desc = "Quit window" })
 map("n", "<Leader>Q", "<Cmd>confirm qall<CR>", { desc = "Quit nvim" })
